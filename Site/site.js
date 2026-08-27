@@ -22,8 +22,9 @@ function updates() {
     }
 }
 
-if(localStorage.getItem("title").text != "") {
-    document.title = localStorage.getItem("title");
+const storedTitle = localStorage.getItem("title");
+if(storedTitle != null && storedTitle != "") {
+    document.title = storedTitle;
 }
 
 function titleSet(text) {
@@ -38,9 +39,14 @@ function titleSet(text) {
     }
 }
 
-function icoSet(text1) {
-    if(text != "") {
-        document.querySelector("link[rel= 'shortcut icon']").href = text1
+function iconSet(value) {
+    if(value != "") {
+        try {
+            const url = new URL(value);
+            if(url.protocol !== "http:" && url.protocol !== "https:") return;
+            const icon = document.querySelector("link[rel= 'shortcut icon']");
+            if(icon != null) icon.href = url.href;
+        } catch {}
     }
 }
 

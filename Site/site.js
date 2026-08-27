@@ -1,47 +1,30 @@
 function settings() {
-    var settings = document.getElementById("settings")
-
-    if (settings.style.display == "none") {
-        settings.style.display = "initial"
-    } else if (settings.style.display == "initial") {
-        settings.style.display = "none";
-    } else {
-        settings.style.display = "initial"
-    }
+    togglePanel("settings");
 }
 
 function updates() {
-    var settings = document.getElementById("updates")
-
-    if (settings.style.display == "none") {
-        settings.style.display = "initial"
-    } else if (settings.style.display == "initial") {
-        settings.style.display = "none";
-    } else {
-        settings.style.display = "initial"
-    }
+    togglePanel("updates");
 }
 
-if(localStorage.getItem("title").text != "") {
+if (localStorage.getItem("title")) {
     document.title = localStorage.getItem("title");
 }
 
 function titleSet(text) {
-    if(text != "") {
+    if (text != "") {
         document.title = text;
         localStorage.setItem("title", text);
     }
-    
+
     else {
         localStorage.removeItem("title");
         document.title = "Zaluea";
     }
 }
 
-function icoSet(text1) {
-    if(text != "") {
-        document.querySelector("link[rel= 'shortcut icon']").href = text1
-    }
+function iconSet(url) {
+    let icon = document.querySelector("link[rel~='icon']");
+    if (url != "" && icon) icon.href = url;
 }
 
 function reset() {

@@ -2,15 +2,18 @@ var games = [
     {name: "Flappy Bird", path: "games/flappybird/index.html"}
 ];
 
-var glist = document.getElementById("gameslist");
+var navButtons = ['button', 'button1', 'button2', 'button3'];
+var gameButtons = ['button_closegame', 'button_fullscreengame'];
 
 for (let item of games) {
-    let a = document.createElement("a");
-    a.className = "gamebutton";
-    var title = document.createElement("gamebutton");
-    title.className = "gamebutton";
-    title.textContent = item.name;
-    a.appendChild(title);
+    let a = appendItem("gameslist", {
+        tag: "a",
+        className: "gamebutton",
+        labelTag: "gamebutton",
+        labelClassName: "gamebutton",
+        text: item.name
+    });
+    if (!a) continue;
     a.href = "#";
     a.onclick = function(e) {
         if (e.target == a || e.target.tagName != "A") {
@@ -18,47 +21,24 @@ for (let item of games) {
             loadGame(item.path)
         }
     }
-
-    glist.appendChild(a);
 }
 
 function loadGame(path) {
-    var button = document.getElementById('button');
-    var button1 = document.getElementById('button1');
-    var button2 = document.getElementById('button2');
-    var button3 = document.getElementById('button3');
-    var button_closegame = document.getElementById('button_closegame');
-    var button_fullscreengame = document.getElementById('button_fullscreengame');
-    var gameWindow = document.getElementById('gamewindow');
-    button.style.display = 'none';
-    button1.style.display = 'none';
-    button2.style.display = 'none';
-    button3.style.display = 'none';
-    button_closegame.style.display = 'initial';
-    button_fullscreengame.style.display = 'initial';
+    var gameWindow = byId('gamewindow');
+    setDisplay(navButtons, 'none');
+    setDisplay(gameButtons, 'initial');
     gameWindow.setAttribute('src', path);
     gameWindow.style.display = 'initial';
 }
 
 function closeGame() {
-    var button_closegame = document.getElementById('button_closegame');
-    var button_fullscreengame = document.getElementById('button_fullscreengame');
-    var button = document.getElementById('button');
-    var button1 = document.getElementById('button1');
-    var button2 = document.getElementById('button2');
-    var button3 = document.getElementById('button3');
-    var gameWindow = document.getElementById('gamewindow');
-    button_closegame.style.display = 'none';
-    button_fullscreengame.style.display = 'none';
-    button.style.display = 'initial';
-    button1.style.display = 'initial';
-    button2.style.display = 'initial';
-    button3.style.display = 'initial';
+    var gameWindow = byId('gamewindow');
+    setDisplay(gameButtons, 'none');
+    setDisplay(navButtons, 'initial');
     gameWindow.style.display = 'none';
     gameWindow.removeAttribute('src');
 }
 
 function fullscreenGame() {
-    var gameWindow = document.getElementById('gamewindow');
-    gameWindow.requestFullscreen();
+    byId('gamewindow').requestFullscreen();
 }

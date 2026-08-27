@@ -4,61 +4,90 @@ var games = [
 
 var glist = document.getElementById("gameslist");
 
-for (let item of games) {
-    let a = document.createElement("a");
-    a.className = "gamebutton";
-    var title = document.createElement("gamebutton");
-    title.className = "gamebutton";
-    title.textContent = item.name;
-    a.appendChild(title);
-    a.href = "#";
-    a.onclick = function(e) {
-        if (e.target == a || e.target.tagName != "A") {
-            e.preventDefault();
-            loadGame(item.path)
+if (!glist) {
+    console.error('Cannot render the game list: #gameslist element not found.');
+} else {
+    for (let item of games) {
+        let a = document.createElement("a");
+        a.className = "gamebutton";
+        var title = document.createElement("gamebutton");
+        title.className = "gamebutton";
+        title.textContent = item.name;
+        a.appendChild(title);
+        a.href = "#";
+        a.onclick = function(e) {
+            if (e.target == a || e.target.tagName != "A") {
+                e.preventDefault();
+                loadGame(item.path)
+            }
         }
+
+        glist.appendChild(a);
+    }
+}
+
+var gameButtonIds = ['button', 'button1', 'button2', 'button3'];
+
+function getElements(ids) {
+    var elements = {};
+
+    for (let id of ids) {
+        let element = document.getElementById(id);
+        if (!element) throw new Error(`Missing element #${id}`);
+        elements[id] = element;
     }
 
-    glist.appendChild(a);
+    return elements;
 }
 
 function loadGame(path) {
-    var button = document.getElementById('button');
-    var button1 = document.getElementById('button1');
-    var button2 = document.getElementById('button2');
-    var button3 = document.getElementById('button3');
-    var button_closegame = document.getElementById('button_closegame');
-    var button_fullscreengame = document.getElementById('button_fullscreengame');
-    var gameWindow = document.getElementById('gamewindow');
-    button.style.display = 'none';
-    button1.style.display = 'none';
-    button2.style.display = 'none';
-    button3.style.display = 'none';
-    button_closegame.style.display = 'initial';
-    button_fullscreengame.style.display = 'initial';
-    gameWindow.setAttribute('src', path);
-    gameWindow.style.display = 'initial';
+    var elements;
+
+    try {
+        elements = getElements(gameButtonIds.concat(['button_closegame', 'button_fullscreengame', 'gamewindow']));
+    } catch (error) {
+        console.error('Cannot load the game:', error);
+        window.alert('Cannot load the game: the page is missing required elements.');
+        return;
+    }
+
+    for (let id of gameButtonIds) elements[id].style.display = 'none';
+    elements.button_closegame.style.display = 'initial';
+    elements.button_fullscreengame.style.display = 'initial';
+    elements.gamewindow.setAttribute('src', path);
+    elements.gamewindow.style.display = 'initial';
 }
 
 function closeGame() {
-    var button_closegame = document.getElementById('button_closegame');
-    var button_fullscreengame = document.getElementById('button_fullscreengame');
-    var button = document.getElementById('button');
-    var button1 = document.getElementById('button1');
-    var button2 = document.getElementById('button2');
-    var button3 = document.getElementById('button3');
-    var gameWindow = document.getElementById('gamewindow');
-    button_closegame.style.display = 'none';
-    button_fullscreengame.style.display = 'none';
-    button.style.display = 'initial';
-    button1.style.display = 'initial';
-    button2.style.display = 'initial';
-    button3.style.display = 'initial';
-    gameWindow.style.display = 'none';
-    gameWindow.removeAttribute('src');
+    var elements;
+
+    try {
+        elements = getElements(gameButtonIds.concat(['button_closegame', 'button_fullscreengame', 'gamewindow']));
+    } catch (error) {
+        console.error('Cannot close the game:', error);
+        return;
+    }
+
+    elements.button_closegame.style.display = 'none';
+    elements.button_fullscreengame.style.display = 'none';
+    for (let id of gameButtonIds) elements[id].style.display = 'initial';
+    elements.gamewindow.style.display = 'none';
+    elements.gamewindow.removeAttribute('src');
 }
 
 function fullscreenGame() {
     var gameWindow = document.getElementById('gamewindow');
-    gameWindow.requestFullscreen();
+
+    if (!gameWindow) {
+        console.error('Cannot enter fullscreen: #gamewindow element not found.');
+        return;
+    }
+
+    var request = gameWindow.requestFullscreen();
+
+    if (request && typeof request.catch === 'function') {
+        request.catch(error => {
+            console.error('Failed to enter fullscreen:', error);
+        });
+    }
 }

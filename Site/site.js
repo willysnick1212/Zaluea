@@ -1,29 +1,30 @@
-function settings() {
-    var settings = document.getElementById("settings")
+function toggle(id) {
+    var element = document.getElementById(id);
 
-    if (settings.style.display == "none") {
-        settings.style.display = "initial"
-    } else if (settings.style.display == "initial") {
-        settings.style.display = "none";
-    } else {
-        settings.style.display = "initial"
+    if (!element) {
+        console.error(`Cannot toggle "${id}": element not found.`);
+        return;
     }
+
+    if (element.style.display == "initial") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "initial";
+    }
+}
+
+function settings() {
+    toggle("settings");
 }
 
 function updates() {
-    var settings = document.getElementById("updates")
-
-    if (settings.style.display == "none") {
-        settings.style.display = "initial"
-    } else if (settings.style.display == "initial") {
-        settings.style.display = "none";
-    } else {
-        settings.style.display = "initial"
-    }
+    toggle("updates");
 }
 
-if(localStorage.getItem("title").text != "") {
-    document.title = localStorage.getItem("title");
+var savedTitle = localStorage.getItem("title");
+
+if (savedTitle) {
+    document.title = savedTitle;
 }
 
 function titleSet(text) {
@@ -38,9 +39,16 @@ function titleSet(text) {
     }
 }
 
-function icoSet(text1) {
-    if(text != "") {
-        document.querySelector("link[rel= 'shortcut icon']").href = text1
+function iconSet(text1) {
+    var icon = document.querySelector("link[rel='shortcut icon']") || document.querySelector("link[rel='icon']");
+
+    if (!icon) {
+        console.error("Cannot set the icon: no icon link element found.");
+        return;
+    }
+
+    if(text1 != "") {
+        icon.href = text1;
     }
 }
 
